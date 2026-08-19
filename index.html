@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Shreya! 🎂❤️</title>
+  <meta name="description" content="A magical birthday surprise for Shreya Jha from Ankit Jha ❤️">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Floating Ambient Particles Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Background Music Element & Controller -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music/birthday-music.mp3" type="audio/mp3">
+  </audio>
+
+  <div id="music-controller" class="music-controller hidden">
+    <button id="music-toggle-btn" class="music-btn" aria-label="Toggle Music" title="Play / Pause Music">
+      <div class="music-bars" id="music-bars">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+      </div>
+      <span class="music-label" id="music-label">Birthday Melody 🎵</span>
+    </button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 1. OPENING MYSTERY SCREEN -->
+  <!-- ========================================== -->
+  <div id="opening-screen" class="opening-screen">
+    <div class="opening-glow-orb orb-1"></div>
+    <div class="opening-glow-orb orb-2"></div>
+    
+    <div class="opening-content">
+      <div class="mystery-badge">Special Surprise 💌</div>
+      
+      <div class="typewriter-container">
+        <h1 id="intro-line-1" class="intro-line">Hey Shreya… <span class="heart-pulse">❤️</span></h1>
+        <p id="intro-line-2" class="intro-line delay-1">I made something for you.</p>
+        <p id="intro-line-3" class="intro-line delay-2">Just give me a few seconds… <span class="sparkle-anim">✨</span></p>
+      </div>
+
+      <!-- Signature Surprise Button Container -->
+      <div id="surprise-btn-wrapper" class="surprise-btn-wrapper delay-3">
+        <div class="btn-glow-aura"></div>
+        <button id="main-surprise-btn" class="main-surprise-btn" type="button">
+          <div class="btn-light-sweep"></div>
+          <div class="btn-inner">
+            <span class="btn-sparkle-left">✨</span>
+            <span class="gift-icon" id="gift-icon">🎁</span>
+            <span class="btn-text">Open Your Little Surprise</span>
+            <span class="btn-sparkle-right">✨</span>
+          </div>
+          <div class="btn-floating-hearts" id="btn-hearts"></div>
+        </button>
+        <p class="btn-subtitle">I made this just for you ❤️</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. MAIN BIRTHDAY EXPERIENCE -->
+  <!-- ========================================== -->
+  <main id="main-experience" class="main-experience hidden-content">
+    
+    <!-- Sophisticated Dark Glass Nav Bar -->
+    <header class="main-header">
+      <nav class="nav-container">
+        <div class="nav-brand">
+          <div class="nav-avatar">
+            <span>❤️</span>
+          </div>
+          <div class="nav-brand-text">
+            <span class="nav-name">For Shreya Jha</span>
+            <span class="nav-author">From Ankit Jha</span>
+          </div>
+        </div>
+        
+        <div class="nav-links">
+          <span class="nav-date-pill">19 August 2026</span>
+          <a href="#timeline-section" class="nav-link">Our Story</a>
+          <a href="#photo-section" class="nav-link">Memories</a>
+          <a href="#envelope-section" class="nav-link">Letter</a>
+          <a href="#final-surprise-section" class="nav-link highlight-link">The Surprise</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: HERO & INTERACTIVE CAKE -->
+    <section class="hero-section scroll-reveal" id="hero-section">
+      <div class="hero-header">
+        <span class="tag-pill">✨ It's Your Special Day ✨</span>
+        <h1 class="hero-title">Happy Birthday, Shreya! <span class="hero-heart">🎂❤️</span></h1>
+        <p class="hero-tagline">Today is all about you.</p>
+        <div class="date-badge">
+          <span class="calendar-icon">📅</span>
+          <span>19 August 2026</span>
+        </div>
+      </div>
+
+      <!-- Interactive Birthday Cake -->
+      <div class="cake-container" id="cake-container">
+        <div class="cake-instruction" id="cake-instruction">
+          <span class="candle-icon">🕯️</span>
+          <span>Tap the cake to blow out candles & make a wish!</span>
+        </div>
+
+        <div class="cake-stage" id="cake-stage">
+          <!-- Sparkles & Hearts around cake -->
+          <div class="cake-sparkles">
+            <span class="c-sparkle s1">✨</span>
+            <span class="c-sparkle s2">🌸</span>
+            <span class="c-sparkle s3">✨</span>
+            <span class="c-sparkle s4">💕</span>
+          </div>
+
+          <!-- The Cake Structure -->
+          <div class="cake" id="interactive-cake">
+            <!-- Plate -->
+            <div class="cake-plate"></div>
+            
+            <!-- Bottom Layer -->
+            <div class="cake-layer layer-bottom">
+              <div class="frosting-drip drip-1"></div>
+              <div class="frosting-drip drip-2"></div>
+              <div class="frosting-drip drip-3"></div>
+              <div class="frosting-drip drip-4"></div>
+              <div class="layer-sprinkles">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Top Layer -->
+            <div class="cake-layer layer-top">
+              <div class="frosting-top"></div>
+              <div class="cream-swirl swirl-1"></div>
+              <div class="cream-swirl swirl-2"></div>
+              <div class="cream-swirl swirl-3"></div>
+              <div class="cream-swirl swirl-4"></div>
+              <div class="layer-strawberries">🍓 🍓 🍓</div>
+            </div>
+
+            <!-- Candles -->
+            <div class="candles-group">
+              <div class="candle candle-1">
+                <div class="flame" id="flame-1">
+                  <div class="flame-inner"></div>
+                </div>
+                <div class="smoke" id="smoke-1"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <div class="candle candle-main">
+                <div class="flame" id="flame-2">
+                  <div class="flame-inner"></div>
+                </div>
+                <div class="smoke" id="smoke-2"></div>
+                <div class="candle-stick main-stick"></div>
+              </div>
+              <div class="candle candle-3">
+                <div class="flame" id="flame-3">
+                  <div class="flame-inner"></div>
+                </div>
+                <div class="smoke" id="smoke-3"></div>
+                <div class="candle-stick"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wish Message Card (Revealed after blow) -->
+        <div class="wish-reveal-box" id="wish-reveal-box">
+          <div class="wish-message-1" id="wish-msg-1">Make a wish, birthday girl… 🥹✨</div>
+          <div class="wish-message-2" id="wish-msg-2">Now smile. You're officially the main character today. 👑❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PERSONAL MESSAGE FROM ANKIT -->
+    <section class="personal-message-section scroll-reveal" id="personal-message-section">
+      <div class="card-glow-bg"></div>
+      <div class="message-card glass-card">
+        <div class="card-header-decor">
+          <span class="envelope-badge">💌 For You</span>
+          <span class="date-stamp">Aug 19</span>
+        </div>
+        <h2 class="message-title">Shreya, this is for you 💌</h2>
+        
+        <div class="message-body">
+          <p class="greeting-lead">Happy Birthday to the most amazing girl! 🎂✨</p>
+          <p>
+            I wanted to create something a little special for you today, something that belongs entirely to you. You bring so much natural warmth, effortless laughter, and quiet brightness wherever you go, and today is all about celebrating the wonderful person you are.
+          </p>
+          <p>
+            I hope this new year of your life treats you with nothing but endless kindness. I wish you grand success in everything you set your heart on, peaceful days full of your favorite coffee, genuine reasons to burst into uncontrollable laughter, and dreams that quietly turn into reality.
+          </p>
+          <p>
+            No matter how busy or unpredictable life gets, never lose that sweet smile of yours. You deserve every ounce of happiness in this world today and always.
+          </p>
+          <div class="message-signoff">
+            <span class="signoff-note">Wishing you the happiest birthday,</span>
+            <span class="signoff-name">— Ankit ❤️</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THINGS SHREYA DESERVES TODAY -->
+    <section class="deserves-section scroll-reveal" id="deserves-section">
+      <div class="section-heading-wrap">
+        <span class="section-tag">Unlimited Perks 🎁</span>
+        <h2 class="section-title">Things Shreya deserves today 💕</h2>
+        <p class="section-subtitle">Tap each card to claim your official birthday privileges!</p>
+      </div>
+
+      <div class="perks-grid">
+        <div class="perk-card glass-card" data-perk="1">
+          <div class="perk-icon-wrap">☕</div>
+          <h3 class="perk-name">Unlimited Coffee</h3>
+          <p class="perk-desc">Freshly brewed, hot or iced, whenever you want it without question.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+
+        <div class="perk-card glass-card" data-perk="2">
+          <div class="perk-icon-wrap">🍰</div>
+          <h3 class="perk-name">Extra Cake</h3>
+          <p class="perk-desc">Calories do not count on August 19th. It is a scientifically proven rule.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+
+        <div class="perk-card glass-card" data-perk="3">
+          <div class="perk-icon-wrap">😂</div>
+          <h3 class="perk-name">Endless Laughter</h3>
+          <p class="perk-desc">Cheesy jokes, goofy banter, and all the silly moments that make you smile.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+
+        <div class="perk-card glass-card" data-perk="4">
+          <div class="perk-icon-wrap">🫂</div>
+          <h3 class="perk-name">Unlimited Hugs</h3>
+          <p class="perk-desc">Warm, comforting, and guaranteed to make any day ten times better.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+
+        <div class="perk-card glass-card" data-perk="5">
+          <div class="perk-icon-wrap">✨</div>
+          <h3 class="perk-name">Zero Stress</h3>
+          <p class="perk-desc">All worries, deadlines, and overthinking are strictly paused for 24 hours.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+
+        <div class="perk-card glass-card" data-perk="6">
+          <div class="perk-icon-wrap">👑</div>
+          <h3 class="perk-name">VIP Treatment</h3>
+          <p class="perk-desc">Whatever the birthday girl wants today, she gets. Crown included.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+
+        <div class="perk-card glass-card" data-perk="7">
+          <div class="perk-icon-wrap">❤️</div>
+          <h3 class="perk-name">All The Happiness</h3>
+          <p class="perk-desc">A heart full of peace, surrounded by good vibes and people who adore you.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+
+        <div class="perk-card glass-card" data-perk="8">
+          <div class="perk-icon-wrap">😴</div>
+          <h3 class="perk-name">Guilt-Free Sleep</h3>
+          <p class="perk-desc">Permission to put your phone on DND, ignore everyone, and snooze in peace.</p>
+          <div class="claim-btn"><span>Claim</span> <span class="claim-check">✓</span></div>
+        </div>
+      </div>
+      
+      <div class="perks-counter-badge" id="perks-counter-badge">
+        <span>✨ <strong id="claimed-count">0</strong> of 8 Privileges Claimed!</span>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PLAYFUL QUIZ INTERACTION -->
+    <section class="quiz-section scroll-reveal" id="quiz-section">
+      <div class="quiz-container glass-card">
+        <div class="quiz-badge">Playful Check 👀</div>
+        <h2 class="quiz-title">Okay birthday girl… one very important question</h2>
+        <p class="quiz-question">"Who deserves the first coffee after your birthday cake? ☕"</p>
+
+        <div class="quiz-options">
+          <button class="quiz-btn" data-answer="ankit">
+            <span class="btn-emoji">😌</span>
+            <span>Obviously me 😌❤️</span>
+          </button>
+          
+          <button class="quiz-btn" data-answer="someone">
+            <span class="btn-emoji">😏</span>
+            <span>Someone else 😏</span>
+          </button>
+          
+          <button class="quiz-btn" data-answer="think">
+            <span class="btn-emoji">🤔</span>
+            <span>Let me think… 🤔</span>
+          </button>
+        </div>
+
+        <div class="quiz-feedback" id="quiz-feedback">
+          <div class="feedback-card" id="feedback-card">
+            <div class="feedback-icon" id="feedback-icon">☕</div>
+            <div class="feedback-text" id="feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OUR LITTLE TIMELINE -->
+    <section class="timeline-section scroll-reveal" id="timeline-section">
+      <div class="section-heading-wrap">
+        <span class="section-tag">Chapter by Chapter 📖</span>
+        <h2 class="section-title">A Little Timeline of Us ✨</h2>
+        <p class="section-subtitle">Every little moment that brought us here.</p>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item scroll-reveal">
+          <div class="timeline-dot"><span class="dot-inner">🌱</span></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-tag">Then</span>
+            <h3 class="timeline-card-title">We met.</h3>
+            <p class="timeline-card-desc">A simple beginning that turned into something so meaningful.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item scroll-reveal">
+          <div class="timeline-dot"><span class="dot-inner">💬</span></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-tag">Later</span>
+            <h3 class="timeline-card-title">We started talking.</h3>
+            <p class="timeline-card-desc">Random conversations slowly turned into daily habits and endless smiles.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item scroll-reveal">
+          <div class="timeline-dot"><span class="dot-inner">❤️</span></div>
+          <div class="timeline-card glass-card highlighted-timeline">
+            <span class="timeline-tag highlight-tag">Somewhere along the way</span>
+            <h3 class="timeline-card-title">You became special. ❤️</h3>
+            <p class="timeline-card-desc">Without even trying, you became my favorite person to talk to and care about.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item scroll-reveal">
+          <div class="timeline-dot"><span class="dot-inner">🎂</span></div>
+          <div class="timeline-card glass-card special-today">
+            <span class="timeline-tag today-tag">Today</span>
+            <h3 class="timeline-card-title">Your birthday. 🎂</h3>
+            <p class="timeline-card-desc">Celebrating the incredible girl who makes the world a whole lot brighter.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item scroll-reveal">
+          <div class="timeline-dot"><span class="dot-inner">✨</span></div>
+          <div class="timeline-card glass-card">
+            <span class="timeline-tag">Next</span>
+            <h3 class="timeline-card-title">More memories to make. ✨</h3>
+            <p class="timeline-card-desc">Countless coffees, spontaneous adventures, and many more birthdays together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PHOTO MOMENTS -->
+    <section class="photo-section scroll-reveal" id="photo-section">
+      <div class="section-heading-wrap">
+        <span class="section-tag">Golden Memories 🌸</span>
+        <h2 class="section-title">Some moments deserve to stay forever 📸</h2>
+        <p class="section-subtitle">Frames ready to hold our favorite memories together.</p>
+      </div>
+
+      <div class="photo-grid">
+        <div class="polaroid-frame polaroid-1 glass-card">
+          <div class="polaroid-pin">📌</div>
+          <div class="polaroid-photo-box">
+            <div class="photo-placeholder">
+              <span class="photo-icon">🌸</span>
+              <p class="placeholder-title">Your photo goes here ❤️</p>
+              <p class="placeholder-sub">That contagious laugh of yours ✨</p>
+            </div>
+          </div>
+          <div class="polaroid-caption">Unfiltered Happiness 💫</div>
+        </div>
+
+        <div class="polaroid-frame polaroid-2 glass-card">
+          <div class="polaroid-pin">📌</div>
+          <div class="polaroid-photo-box">
+            <div class="photo-placeholder">
+              <span class="photo-icon">☕</span>
+              <p class="placeholder-title">Coffee & Smiles</p>
+              <p class="placeholder-sub">One day we'll fill this with memories. ✨</p>
+            </div>
+          </div>
+          <div class="polaroid-caption">Best Coffee Partner ☕❤️</div>
+        </div>
+
+        <div class="polaroid-frame polaroid-3 glass-card">
+          <div class="polaroid-pin">📌</div>
+          <div class="polaroid-photo-box">
+            <div class="photo-placeholder">
+              <span class="photo-icon">👑</span>
+              <p class="placeholder-title">Birthday Queen</p>
+              <p class="placeholder-sub">19 August 2026 🎂</p>
+            </div>
+          </div>
+          <div class="polaroid-caption">Shining Brightest Today ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE LOVE LETTER -->
+    <section class="envelope-section scroll-reveal" id="envelope-section">
+      <div class="section-heading-wrap">
+        <span class="section-tag">A Special Note 💌</span>
+        <h2 class="section-title">One Last Thing… 💌</h2>
+        <p class="section-subtitle">Tap the wax seal to unfold your handwritten letter.</p>
+      </div>
+
+      <div class="letter-stage">
+        <!-- The Realistic Animated Envelope -->
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <div class="envelope" id="envelope">
+            <!-- Back of envelope -->
+            <div class="envelope-back"></div>
+            
+            <!-- The Slide-out Letter Paper -->
+            <div class="letter-paper" id="letter-paper">
+              <div class="paper-lines"></div>
+              <div class="letter-content">
+                <div class="letter-seal-decor">🌸</div>
+                <h3 class="letter-salutation">Dear Shreya ❤️,</h3>
+                <p>
+                  As you blow out your candles today and step into this new year of your life, I just wanted to leave you with one honest reminder: you are truly one of a kind.
+                </p>
+                <p>
+                  Your happiness matters so much to me. I hope this year surprises you with unexpected joys, gentle peace of mind, doors opening effortlessly for your dreams, and all the warmth you give to others multiplied right back to you.
+                </p>
+                <p>
+                  Thank you for being so effortlessly wonderful. I can't wait for all the new stories, laughs, and memories we're going to create ahead.
+                </p>
+                <p class="letter-closing">
+                  Always keep smiling. ❤️
+                </p>
+                <div class="letter-signature">
+                  — Ankit
+                </div>
+              </div>
+            </div>
+
+            <!-- Front Pouch of Envelope -->
+            <div class="envelope-front-left"></div>
+            <div class="envelope-front-right"></div>
+            <div class="envelope-bottom"></div>
+            
+            <!-- Top Flap -->
+            <div class="envelope-flap" id="envelope-flap"></div>
+
+            <!-- Wax Seal Button -->
+            <div class="wax-seal" id="wax-seal">
+              <span class="seal-text">S ❤️ A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-prompt" id="envelope-prompt">
+          <span>💌 Tap the wax seal to open</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FINAL GRAND SURPRISE -->
+    <section class="final-surprise-section scroll-reveal" id="final-surprise-section">
+      <div class="final-cta-card glass-card">
+        <div class="final-badge">Wait… 👀</div>
+        <h2 class="final-title">Birthday surprises aren't over yet</h2>
+        <p class="final-desc">There's one more little celebration saved just for you.</p>
+        
+        <button id="final-surprise-btn" class="final-celebrate-btn" type="button">
+          <span class="btn-sparkle">✨</span>
+          <span>One Last Surprise 🎁</span>
+          <span class="btn-sparkle">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-established">Established with love • 19 August 2026</div>
+      <div class="footer-dots">
+        <span class="f-dot active"></span>
+        <span class="f-dot"></span>
+        <span class="f-dot"></span>
+      </div>
+      <p class="footer-text">
+        Handcrafted for Shreya Jha by Ankit ❤️
+      </p>
+    </footer>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 3. FINAL CELEBRATION MODAL OVERLAY -->
+  <!-- ========================================== -->
+  <div id="final-modal" class="final-modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card glass-card" id="modal-card">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close">✕</button>
+      
+      <div class="modal-cake-icon">🎂</div>
+      <span class="modal-tag">✨ Happy Birthday Shreya ✨</span>
+      
+      <h2 class="modal-heading">Happy Birthday, Shreya ❤️🎂</h2>
+      
+      <div class="modal-body-text">
+        <p class="modal-quote">"May this year bring you everything your heart quietly wishes for. ✨"</p>
+        
+        <div class="modal-lines">
+          <p>Keep smiling.</p>
+          <p>Keep shining.</p>
+          <p>And never forget how special you are. ❤️</p>
+        </div>
+
+        <div class="modal-final-sign">
+          <p class="final-sign-lead">With lots of love,</p>
+          <p class="final-sign-name">Ankit ❤️</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-replay-btn" class="modal-replay-btn">
+          <span>🎉 Celebrate Again!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
